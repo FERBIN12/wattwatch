@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WattWatch: smart-meter data to a measured energy-saving action list</title>
+<meta name="description" content="Drop in your utility's interval CSV and get a concrete, measured list of energy and CO2 savings. Runs entirely in your browser; nothing is uploaded.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="top">
+  <div class="wrap">
+    <h1><span class="logo" aria-hidden="true">&#9889;</span> WattWatch</h1>
+    <p class="tag">Turn your smart-meter data into a measured energy-saving action list.</p>
+    <p class="privacy"><strong>Private by design:</strong> your file is read and analysed inside this page. Nothing is uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="h-load" class="panel">
+    <h2 id="h-load">1. Load your data</h2>
+    <div class="row">
+      <button id="btn-sample" class="btn primary" type="button">Use the bundled sample</button>
+      <span class="or">or</span>
+      <label class="file" for="file">Choose a CSV file</label>
+      <input id="file" type="file" accept=".csv,.txt,text/csv,text/plain">
+      <label class="inline" for="unit">Unit in file
+        <select id="unit">
+          <option value="">Detect from header</option>
+          <option value="kwh">kWh per interval</option>
+          <option value="wh">Wh per interval</option>
+          <option value="kw">kW (average power)</option>
+          <option value="w">W (average power)</option>
+        </select>
+      </label>
+    </div>
+    <p class="help">Accepted: <code>timestamp,kWh</code> or <code>timestamp,kW</code> at 15, 30 or 60 minutes (utility or Green Button exports), or the UCI household file (semicolon separated, minute data). Hourly or finer data is needed. <span id="sample-note">The sample is 8 weeks of a house in France (UCI dataset, CC BY 4.0).</span></p>
+    <div id="status" role="status" aria-live="polite" class="status"></div>
+    <ul id="warnings" class="warnings"></ul>
+  </section>
+
+  <section aria-labelledby="h-inputs" class="panel">
+    <h2 id="h-inputs">2. Your prices and grid</h2>
+    <div class="grid-inputs">
+      <label>Electricity price ($/kWh)<input id="in-price" type="number" step="0.01" min="0" value="0.17"><small>Placeholder. Use your bill.</small></label>
+      <label>Peak price ($/kWh)<input id="in-peakPrice" type="number" step="0.01" min="0" value="0.30"><small>Illustrative time-of-use value, not a real tariff.</small></label>
+      <label>Off-peak price ($/kWh)<input id="in-offpeakPrice" type="number" step="0.01" min="0" value="0.12"><small>Same note.</small></label>
+      <label>Grid emissions (kg CO2/kWh)<input id="in-ef" type="number" step="0.001" min="0" value="0.373"><small>US average (eGRID2022). The sample house is in France, so set your own.</small></label>
+      <label>Peak starts (hour)<input id="in-peakStart" type="number" step="1" min="0" max="23" value="16"></label>
+      <label>Peak ends (hour)<input id="in-peakEnd" type="number" step="1" min="1" max="24" value="21"></label>
+      <label>Standby cut to test (W)<input id="in-cutW" type="number" step="5" min="0" placeholder="25% of baseload"><small>Blank = 25% of your measured baseload.</small></label>
+      <label>Share of peak runs you would move (%)<input id="in-shift" type="number" step="5" min="0" max="100" value="100"></label>
+      <label>Peak emissions (kg/kWh, optional)<input id="in-efPeak" type="number" step="0.001" min="0" placeholder="same as above"><small>Only if you know an hourly factor.</small></label>
+      <label>Off-peak emissions (kg/kWh, optional)<input id="in-efOff" type="number" step="0.001" min="0" placeholder="same as above"></label>
+    </div>
+  </section>
+
+  <section id="results" aria-labelledby="h-results" class="panel" hidden>
+    <h2 id="h-results">3. What to do, ranked by what we measured</h2>
+    <p id="data-summary" class="help"></p>
+    <div id="kpis" class="kpis"></div>
+    <div id="cards" class="cards"></div>
+
+    <h3>When you use power</h3>
+    <figure>
+      <div id="chart-heat"></div>
+      <figcaption>Average power (kW) for each hour of each weekday. Darker means more.</figcaption>
+    </figure>
+    <details class="tbl"><summary>Show the heatmap as a table</summary><div id="heat-table"></div></details>
+
+    <div class="two">
+      <figure><div id="chart-day"></div><figcaption>Typical day: weekdays vs weekends, with your always-on baseload and the peak window.</figcaption></figure>
+      <figure><div id="chart-events"></div><figcaption>Start hour of detected large-load runs.</figcaption></figure>
+    </div>
+
+    <h3>Largest detected runs</h3>
+    <div class="scroll"><table id="events-table"><caption class="sr">Largest detected large-load runs by energy above the background level</caption>
+      <thead><tr><th scope="col">Started</th><th scope="col">Length</th><th scope="col">Peak above background</th><th scope="col">Energy</th><th scope="col">Kind (a guess)</th><th scope="col">In peak window</th></tr></thead>
+      <tbody></tbody></table></div>
+
+    <details class="how" open>
+      <summary>How this was computed</summary>
+      <div id="how"></div>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><strong>Credits.</strong> Sample data: Hebrail, G. &amp; Berard, A. (2006) Individual household electric power consumption, UCI Machine Learning Repository, <a href="https://doi.org/10.24432/C58K54">doi:10.24432/C58K54</a>, CC BY 4.0. Default emission factor: US EPA eGRID2022 national average. No third-party code libraries.</p>
+  <p><strong>AI disclosure.</strong> Built with Claude Code (an AI coding agent) directed by Ferbin Richard, who chose the idea and reviewed the results. MIT licensed. Estimates only, not energy-audit advice.</p>
+</footer>
+
+<script src="sample/sample_data.js"></script>
+<script src="src/wattwatch.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

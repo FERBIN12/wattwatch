@@ -1,0 +1,13 @@
+{
+  "name": "wattwatch",
+  "version": "1.0.0",
+  "description": "Turn smart-meter interval data into a measured energy-saving action list, fully in the browser.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "eval:tune": "node eval/run_eval.js tune",
+    "eval:heldout": "node eval/run_eval.js heldout",
+    "serve": "python3 -m http.server 8000"
+  }
+}

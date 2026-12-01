@@ -1,0 +1,5 @@
+data/raw/
+*.zip
+node_modules/
+video/*.mp4
+__pycache__/

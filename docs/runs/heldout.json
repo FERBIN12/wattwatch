@@ -1,0 +1,575 @@
+{
+  "generated": "2026-12-01T17:32:29.268Z",
+  "node": "v24.22.3",
+  "dataset": "UCI Individual household electric power consumption (Hebrail & Berard, CC BY 4.0), 1-min",
+  "truth_definition": {
+    "rule": "Large-load episode = sub-meter power >= 0.9 kW, gaps <= 3 min merged, duration >= 3 min; episodes from the 3 sub-meters are unioned.",
+    "matching": "A detected event counts as a true positive if it overlaps a truth episode expanded by +/- 5 min. Precision = matched detections / detections. Recall = matched truth episodes / truth episodes.",
+    "detector_input": "total Global_active_power only, resampled by mean to the stated interval"
+  },
+  "period": {
+    "name": "heldout",
+    "year": 2009
+  },
+  "note": "Parameters frozen from dev tuning; this file was produced by a single run.",
+  "results": {
+    "discrete_appliances": {
+      "truth_episodes": 1335,
+      "truth_time_coverage_with_tolerance": 0.0774,
+      "by_resolution": {
+        "1min": {
+          "baseline_excess_detector": {
+            "params": {
+              "minDurMin": 3,
+              "gapMin": 3,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "excess",
+              "onKw": 2.5
+            },
+            "detected": 1945,
+            "truthEvents": 1335,
+            "precision": 0.6046,
+            "recall": 0.8442,
+            "f1": 0.7046,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.8529
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.855
+              }
+            }
+          },
+          "step_edge_detector": {
+            "params": {
+              "minDurMin": 3,
+              "gapMin": 3,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "edge",
+              "onKw": 1.5
+            },
+            "detected": 1702,
+            "truthEvents": 1335,
+            "precision": 0.7109,
+            "recall": 0.9738,
+            "f1": 0.8218,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.9769
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.972
+              }
+            }
+          },
+          "naive_fixed_threshold": {
+            "params": {
+              "minDurMin": 3,
+              "gapMin": 3,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "fixed",
+              "onKw": 3
+            },
+            "detected": 1907,
+            "truthEvents": 1335,
+            "precision": 0.6025,
+            "recall": 0.8404,
+            "f1": 0.7019,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.8567
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.8321
+              }
+            }
+          }
+        },
+        "15min": {
+          "baseline_excess_detector": {
+            "params": {
+              "minDurMin": 15,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "excess",
+              "onKw": 1.5
+            },
+            "detected": 1567,
+            "truthEvents": 1335,
+            "precision": 0.5986,
+            "recall": 0.8682,
+            "f1": 0.7086,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.8942
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.827
+              }
+            }
+          },
+          "step_edge_detector": {
+            "params": {
+              "minDurMin": 15,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "edge",
+              "onKw": 1.25
+            },
+            "detected": 1000,
+            "truthEvents": 1335,
+            "precision": 0.685,
+            "recall": 0.7446,
+            "f1": 0.7135,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.7433
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.8015
+              }
+            }
+          },
+          "naive_fixed_threshold": {
+            "params": {
+              "minDurMin": 15,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "fixed",
+              "onKw": 2
+            },
+            "detected": 1565,
+            "truthEvents": 1335,
+            "precision": 0.5789,
+            "recall": 0.8899,
+            "f1": 0.7015,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.9144
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.8524
+              }
+            }
+          }
+        },
+        "60min": {
+          "baseline_excess_detector": {
+            "params": {
+              "minDurMin": 60,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "excess",
+              "onKw": 0.8
+            },
+            "detected": 940,
+            "truthEvents": 1335,
+            "precision": 0.5394,
+            "recall": 0.7513,
+            "f1": 0.6279,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.7644
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.7583
+              }
+            }
+          },
+          "step_edge_detector": {
+            "params": {
+              "minDurMin": 60,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "edge",
+              "onKw": 0.8
+            },
+            "detected": 677,
+            "truthEvents": 1335,
+            "precision": 0.5775,
+            "recall": 0.7895,
+            "f1": 0.6671,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.8058
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.7837
+              }
+            }
+          },
+          "naive_fixed_threshold": {
+            "params": {
+              "minDurMin": 60,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "fixed",
+              "onKw": 1.25
+            },
+            "detected": 776,
+            "truthEvents": 1335,
+            "precision": 0.5593,
+            "recall": 0.8846,
+            "f1": 0.6853,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.8971
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.8728
+              }
+            }
+          }
+        }
+      }
+    },
+    "all_large_loads": {
+      "truth_episodes": 1780,
+      "truth_time_coverage_with_tolerance": 0.3859,
+      "by_resolution": {
+        "1min": {
+          "baseline_excess_detector": {
+            "params": {
+              "minDurMin": 3,
+              "gapMin": 3,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "excess",
+              "onKw": 1
+            },
+            "detected": 3761,
+            "truthEvents": 1780,
+            "precision": 0.7785,
+            "recall": 0.9916,
+            "f1": 0.8722,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.999
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9975
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 0.9901
+              }
+            }
+          },
+          "step_edge_detector": {
+            "params": {
+              "minDurMin": 3,
+              "gapMin": 3,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "edge",
+              "onKw": 0.8
+            },
+            "detected": 2363,
+            "truthEvents": 1780,
+            "precision": 0.7914,
+            "recall": 0.982,
+            "f1": 0.8764,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 1
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9975
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 0.9763
+              }
+            }
+          },
+          "naive_fixed_threshold": {
+            "params": {
+              "minDurMin": 3,
+              "gapMin": 3,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "fixed",
+              "onKw": 1.25
+            },
+            "detected": 2657,
+            "truthEvents": 1780,
+            "precision": 0.6899,
+            "recall": 0.9989,
+            "f1": 0.8161,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.999
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9975
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 1
+              }
+            }
+          }
+        },
+        "15min": {
+          "baseline_excess_detector": {
+            "params": {
+              "minDurMin": 15,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "excess",
+              "onKw": 1
+            },
+            "detected": 2210,
+            "truthEvents": 1780,
+            "precision": 0.9394,
+            "recall": 0.9494,
+            "f1": 0.9444,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.9788
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9517
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 0.9587
+              }
+            }
+          },
+          "step_edge_detector": {
+            "params": {
+              "minDurMin": 15,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "edge",
+              "onKw": 0.6
+            },
+            "detected": 1675,
+            "truthEvents": 1780,
+            "precision": 0.9063,
+            "recall": 0.9556,
+            "f1": 0.9303,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.951
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9746
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 0.9748
+              }
+            }
+          },
+          "naive_fixed_threshold": {
+            "params": {
+              "minDurMin": 15,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "fixed",
+              "onKw": 1.25
+            },
+            "detected": 1696,
+            "truthEvents": 1780,
+            "precision": 0.888,
+            "recall": 0.9904,
+            "f1": 0.9364,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.9942
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.972
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 1
+              }
+            }
+          }
+        },
+        "60min": {
+          "baseline_excess_detector": {
+            "params": {
+              "minDurMin": 60,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "excess",
+              "onKw": 0.3
+            },
+            "detected": 1198,
+            "truthEvents": 1780,
+            "precision": 0.9691,
+            "recall": 0.9376,
+            "f1": 0.9531,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.9567
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9237
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 0.9633
+              }
+            }
+          },
+          "step_edge_detector": {
+            "params": {
+              "minDurMin": 60,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "edge",
+              "onKw": 0.3
+            },
+            "detected": 936,
+            "truthEvents": 1780,
+            "precision": 0.9829,
+            "recall": 0.9011,
+            "f1": 0.9402,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.9135
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9033
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 0.9481
+              }
+            }
+          },
+          "naive_fixed_threshold": {
+            "params": {
+              "minDurMin": 60,
+              "gapMin": 0,
+              "blockHours": 6,
+              "basePct": 0.1,
+              "preSlots": 3,
+              "frac": 0.5,
+              "mode": "fixed",
+              "onKw": 0.6
+            },
+            "detected": 915,
+            "truthEvents": 1780,
+            "precision": 0.9596,
+            "recall": 0.9983,
+            "f1": 0.9786,
+            "recallBySubMeter": {
+              "sub1_kitchen": {
+                "truthEvents": 1040,
+                "recall": 0.999
+              },
+              "sub2_laundry": {
+                "truthEvents": 393,
+                "recall": 0.9949
+              },
+              "sub3_waterheater_ac": {
+                "truthEvents": 1309,
+                "recall": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "baseload_check": {
+    "note": "Sanity check, NOT ground truth. Component minima use sub-meters; the sum of per-component nightly minima is a lower bound on the true nightly minimum of the total.",
+    "wattwatch_baseload_kw": 0.3007,
+    "nights_used": 362,
+    "minute_level_p5_total_kw_median_over_nights": 0.228,
+    "unmetered_remainder_min_kw": 0.2501,
+    "sum_of_component_minima_kw": 0.2847,
+    "min_of_total_hourly_kw": 0.3007,
+    "min_sub1_kw": 0,
+    "min_sub2_kw": 0,
+    "min_sub3_kw": 0.04
+  }
+}

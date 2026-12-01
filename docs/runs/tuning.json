@@ -1,0 +1,1776 @@
+{
+  "generated": "2026-12-01T17:32:25.421Z",
+  "node": "v24.22.3",
+  "dataset": "UCI Individual household electric power consumption (Hebrail & Berard, CC BY 4.0), 1-min",
+  "truth_definition": {
+    "rule": "Large-load episode = sub-meter power >= 0.9 kW, gaps <= 3 min merged, duration >= 3 min; episodes from the 3 sub-meters are unioned.",
+    "matching": "A detected event counts as a true positive if it overlaps a truth episode expanded by +/- 5 min. Precision = matched detections / detections. Recall = matched truth episodes / truth episodes.",
+    "detector_input": "total Global_active_power only, resampled by mean to the stated interval"
+  },
+  "period": {
+    "name": "dev",
+    "year": 2007
+  },
+  "grid": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.8,
+    1,
+    1.25,
+    1.5,
+    2,
+    2.5,
+    3,
+    4
+  ],
+  "results": {
+    "discrete_appliances_excess_1min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.3169,
+        "recall": 1,
+        "f1": 0.4813,
+        "detected": 2660
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.3371,
+        "recall": 1,
+        "f1": 0.5042,
+        "detected": 2658
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.3448,
+        "recall": 1,
+        "f1": 0.5127,
+        "detected": 2686
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.3513,
+        "recall": 1,
+        "f1": 0.52,
+        "detected": 2724
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.3572,
+        "recall": 1,
+        "f1": 0.5263,
+        "detected": 2881
+      },
+      {
+        "onKw": 1,
+        "precision": 0.3297,
+        "recall": 1,
+        "f1": 0.4959,
+        "detected": 3403
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.3899,
+        "recall": 1,
+        "f1": 0.5611,
+        "detected": 3316
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.4575,
+        "recall": 0.9981,
+        "f1": 0.6274,
+        "detected": 3073
+      },
+      {
+        "onKw": 2,
+        "precision": 0.5404,
+        "recall": 0.9849,
+        "f1": 0.6979,
+        "detected": 2846
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.6058,
+        "recall": 0.8486,
+        "f1": 0.707,
+        "detected": 2296
+      },
+      {
+        "onKw": 3,
+        "precision": 0.6869,
+        "recall": 0.7129,
+        "f1": 0.6997,
+        "detected": 1843
+      },
+      {
+        "onKw": 4,
+        "precision": 0.7744,
+        "recall": 0.3474,
+        "f1": 0.4796,
+        "detected": 811
+      }
+    ],
+    "discrete_appliances_edge_1min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.3621,
+        "recall": 1,
+        "f1": 0.5317,
+        "detected": 2165
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.3824,
+        "recall": 1,
+        "f1": 0.5533,
+        "detected": 2254
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.3909,
+        "recall": 1,
+        "f1": 0.5621,
+        "detected": 2320
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.4033,
+        "recall": 1,
+        "f1": 0.5748,
+        "detected": 2363
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.4273,
+        "recall": 1,
+        "f1": 0.5987,
+        "detected": 2392
+      },
+      {
+        "onKw": 1,
+        "precision": 0.4561,
+        "recall": 0.9994,
+        "f1": 0.6263,
+        "detected": 2447
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.6008,
+        "recall": 0.9899,
+        "f1": 0.7478,
+        "detected": 2302
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.6485,
+        "recall": 0.9692,
+        "f1": 0.7771,
+        "detected": 2171
+      },
+      {
+        "onKw": 2,
+        "precision": 0.7002,
+        "recall": 0.8191,
+        "f1": 0.755,
+        "detected": 1738
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.4236,
+        "recall": 0.179,
+        "f1": 0.2517,
+        "detected": 576
+      },
+      {
+        "onKw": 3,
+        "precision": 0.3576,
+        "recall": 0.0747,
+        "f1": 0.1237,
+        "detected": 302
+      },
+      {
+        "onKw": 4,
+        "precision": 0.215,
+        "recall": 0.0163,
+        "f1": 0.0304,
+        "detected": 107
+      }
+    ],
+    "discrete_appliances_fixed_1min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.0987,
+        "recall": 1,
+        "f1": 0.1797,
+        "detected": 5115
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.1777,
+        "recall": 1,
+        "f1": 0.3017,
+        "detected": 3349
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.2776,
+        "recall": 1,
+        "f1": 0.4345,
+        "detected": 2331
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.3261,
+        "recall": 1,
+        "f1": 0.4919,
+        "detected": 2131
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.3451,
+        "recall": 1,
+        "f1": 0.5132,
+        "detected": 2144
+      },
+      {
+        "onKw": 1,
+        "precision": 0.3688,
+        "recall": 1,
+        "f1": 0.5389,
+        "detected": 2153
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.321,
+        "recall": 1,
+        "f1": 0.486,
+        "detected": 2695
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.3522,
+        "recall": 1,
+        "f1": 0.5209,
+        "detected": 3152
+      },
+      {
+        "onKw": 2,
+        "precision": 0.4602,
+        "recall": 0.9962,
+        "f1": 0.6295,
+        "detected": 2975
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.5416,
+        "recall": 0.9698,
+        "f1": 0.6951,
+        "detected": 2714
+      },
+      {
+        "onKw": 3,
+        "precision": 0.6055,
+        "recall": 0.858,
+        "f1": 0.71,
+        "detected": 2241
+      },
+      {
+        "onKw": 4,
+        "precision": 0.711,
+        "recall": 0.4975,
+        "f1": 0.5854,
+        "detected": 1263
+      }
+    ],
+    "discrete_appliances_excess_15min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.406,
+        "recall": 0.9987,
+        "f1": 0.5773,
+        "detected": 1857
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.4202,
+        "recall": 0.9981,
+        "f1": 0.5914,
+        "detected": 1892
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.4278,
+        "recall": 0.9969,
+        "f1": 0.5987,
+        "detected": 1947
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.4329,
+        "recall": 0.9918,
+        "f1": 0.6028,
+        "detected": 1961
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.4451,
+        "recall": 0.9893,
+        "f1": 0.614,
+        "detected": 2040
+      },
+      {
+        "onKw": 1,
+        "precision": 0.4481,
+        "recall": 0.9742,
+        "f1": 0.6139,
+        "detected": 2149
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.583,
+        "recall": 0.9403,
+        "f1": 0.7197,
+        "detected": 1760
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.6451,
+        "recall": 0.8945,
+        "f1": 0.7496,
+        "detected": 1637
+      },
+      {
+        "onKw": 2,
+        "precision": 0.7183,
+        "recall": 0.7337,
+        "f1": 0.7259,
+        "detected": 1310
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.7963,
+        "recall": 0.5339,
+        "f1": 0.6392,
+        "detected": 923
+      },
+      {
+        "onKw": 3,
+        "precision": 0.8756,
+        "recall": 0.3599,
+        "f1": 0.5102,
+        "detected": 603
+      },
+      {
+        "onKw": 4,
+        "precision": 0.9808,
+        "recall": 0.1263,
+        "f1": 0.2237,
+        "detected": 208
+      }
+    ],
+    "discrete_appliances_edge_15min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.4594,
+        "recall": 0.9824,
+        "f1": 0.6261,
+        "detected": 1676
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.4706,
+        "recall": 0.9749,
+        "f1": 0.6348,
+        "detected": 1668
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.48,
+        "recall": 0.9642,
+        "f1": 0.6409,
+        "detected": 1648
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.4908,
+        "recall": 0.9554,
+        "f1": 0.6485,
+        "detected": 1632
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.5135,
+        "recall": 0.9215,
+        "f1": 0.6595,
+        "detected": 1552
+      },
+      {
+        "onKw": 1,
+        "precision": 0.5763,
+        "recall": 0.8624,
+        "f1": 0.6909,
+        "detected": 1390
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.7148,
+        "recall": 0.7494,
+        "f1": 0.7317,
+        "detected": 1059
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.7474,
+        "recall": 0.6275,
+        "f1": 0.6822,
+        "detected": 879
+      },
+      {
+        "onKw": 2,
+        "precision": 0.7927,
+        "recall": 0.38,
+        "f1": 0.5138,
+        "detected": 550
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.8607,
+        "recall": 0.2349,
+        "f1": 0.3691,
+        "detected": 323
+      },
+      {
+        "onKw": 3,
+        "precision": 0.9085,
+        "recall": 0.1237,
+        "f1": 0.2178,
+        "detected": 164
+      },
+      {
+        "onKw": 4,
+        "precision": 0.9375,
+        "recall": 0.0214,
+        "f1": 0.0418,
+        "detected": 32
+      }
+    ],
+    "discrete_appliances_fixed_15min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.1419,
+        "recall": 1,
+        "f1": 0.2486,
+        "detected": 2987
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.3152,
+        "recall": 1,
+        "f1": 0.4793,
+        "detected": 1650
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.3819,
+        "recall": 1,
+        "f1": 0.5527,
+        "detected": 1490
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.4167,
+        "recall": 1,
+        "f1": 0.5882,
+        "detected": 1440
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.4224,
+        "recall": 0.9987,
+        "f1": 0.5937,
+        "detected": 1515
+      },
+      {
+        "onKw": 1,
+        "precision": 0.4424,
+        "recall": 0.9956,
+        "f1": 0.6126,
+        "detected": 1528
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.4307,
+        "recall": 0.9874,
+        "f1": 0.5998,
+        "detected": 1681
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.5161,
+        "recall": 0.9692,
+        "f1": 0.6735,
+        "detected": 1709
+      },
+      {
+        "onKw": 2,
+        "precision": 0.6323,
+        "recall": 0.8951,
+        "f1": 0.7411,
+        "detected": 1561
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.6953,
+        "recall": 0.7808,
+        "f1": 0.7355,
+        "detected": 1352
+      },
+      {
+        "onKw": 3,
+        "precision": 0.7654,
+        "recall": 0.5986,
+        "f1": 0.6718,
+        "detected": 1023
+      },
+      {
+        "onKw": 4,
+        "precision": 0.9112,
+        "recall": 0.2732,
+        "f1": 0.4204,
+        "detected": 428
+      }
+    ],
+    "discrete_appliances_excess_60min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.4978,
+        "recall": 0.9604,
+        "f1": 0.6557,
+        "detected": 1143
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.5052,
+        "recall": 0.9428,
+        "f1": 0.6579,
+        "detected": 1146
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.5172,
+        "recall": 0.9158,
+        "f1": 0.6611,
+        "detected": 1131
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.5499,
+        "recall": 0.8763,
+        "f1": 0.6757,
+        "detected": 1082
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.6145,
+        "recall": 0.8072,
+        "f1": 0.6978,
+        "detected": 939
+      },
+      {
+        "onKw": 1,
+        "precision": 0.6595,
+        "recall": 0.7274,
+        "f1": 0.6918,
+        "detected": 834
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.7151,
+        "recall": 0.6269,
+        "f1": 0.6681,
+        "detected": 688
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.7465,
+        "recall": 0.517,
+        "f1": 0.6109,
+        "detected": 568
+      },
+      {
+        "onKw": 2,
+        "precision": 0.8491,
+        "recall": 0.3266,
+        "f1": 0.4718,
+        "detected": 338
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.8966,
+        "recall": 0.1589,
+        "f1": 0.27,
+        "detected": 174
+      },
+      {
+        "onKw": 3,
+        "precision": 0.9884,
+        "recall": 0.0842,
+        "f1": 0.1551,
+        "detected": 86
+      },
+      {
+        "onKw": 4,
+        "precision": 1,
+        "recall": 0.0119,
+        "f1": 0.0236,
+        "detected": 15
+      }
+    ],
+    "discrete_appliances_edge_60min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.5095,
+        "recall": 0.951,
+        "f1": 0.6635,
+        "detected": 895
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.5253,
+        "recall": 0.9353,
+        "f1": 0.6727,
+        "detected": 870
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.5491,
+        "recall": 0.9158,
+        "f1": 0.6866,
+        "detected": 825
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.5919,
+        "recall": 0.9026,
+        "f1": 0.715,
+        "detected": 767
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.6484,
+        "recall": 0.8511,
+        "f1": 0.7361,
+        "detected": 694
+      },
+      {
+        "onKw": 1,
+        "precision": 0.7027,
+        "recall": 0.7726,
+        "f1": 0.736,
+        "detected": 619
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.7476,
+        "recall": 0.6658,
+        "f1": 0.7044,
+        "detected": 527
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.7661,
+        "recall": 0.549,
+        "f1": 0.6396,
+        "detected": 419
+      },
+      {
+        "onKw": 2,
+        "precision": 0.8347,
+        "recall": 0.3285,
+        "f1": 0.4715,
+        "detected": 242
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.9316,
+        "recall": 0.1545,
+        "f1": 0.2651,
+        "detected": 117
+      },
+      {
+        "onKw": 3,
+        "precision": 1,
+        "recall": 0.059,
+        "f1": 0.1115,
+        "detected": 43
+      },
+      {
+        "onKw": 4,
+        "precision": 1,
+        "recall": 0.0025,
+        "f1": 0.005,
+        "detected": 3
+      }
+    ],
+    "discrete_appliances_fixed_60min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.4171,
+        "recall": 1,
+        "f1": 0.5887,
+        "detected": 796
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.5013,
+        "recall": 1,
+        "f1": 0.6678,
+        "detected": 784
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.4859,
+        "recall": 0.9981,
+        "f1": 0.6536,
+        "detected": 852
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.4909,
+        "recall": 0.9975,
+        "f1": 0.658,
+        "detected": 878
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.5223,
+        "recall": 0.9742,
+        "f1": 0.68,
+        "detected": 852
+      },
+      {
+        "onKw": 1,
+        "precision": 0.6057,
+        "recall": 0.9479,
+        "f1": 0.7391,
+        "detected": 771
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.6532,
+        "recall": 0.9095,
+        "f1": 0.7603,
+        "detected": 741
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.6768,
+        "recall": 0.8624,
+        "f1": 0.7584,
+        "detected": 755
+      },
+      {
+        "onKw": 2,
+        "precision": 0.766,
+        "recall": 0.6897,
+        "f1": 0.7258,
+        "detected": 611
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.7668,
+        "recall": 0.4912,
+        "f1": 0.5988,
+        "detected": 476
+      },
+      {
+        "onKw": 3,
+        "precision": 0.8595,
+        "recall": 0.3122,
+        "f1": 0.458,
+        "detected": 306
+      },
+      {
+        "onKw": 4,
+        "precision": 0.9703,
+        "recall": 0.1005,
+        "f1": 0.1821,
+        "detected": 101
+      }
+    ],
+    "all_large_loads_excess_1min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.6297,
+        "recall": 1,
+        "f1": 0.7728,
+        "detected": 2660
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.6637,
+        "recall": 1,
+        "f1": 0.7978,
+        "detected": 2658
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.6876,
+        "recall": 1,
+        "f1": 0.8149,
+        "detected": 2686
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.7063,
+        "recall": 1,
+        "f1": 0.8279,
+        "detected": 2724
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.7372,
+        "recall": 0.9971,
+        "f1": 0.8477,
+        "detected": 2881
+      },
+      {
+        "onKw": 1,
+        "precision": 0.789,
+        "recall": 0.9903,
+        "f1": 0.8783,
+        "detected": 3403
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.7986,
+        "recall": 0.858,
+        "f1": 0.8272,
+        "detected": 3316
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.8096,
+        "recall": 0.7898,
+        "f1": 0.7996,
+        "detected": 3073
+      },
+      {
+        "onKw": 2,
+        "precision": 0.858,
+        "recall": 0.7405,
+        "f1": 0.795,
+        "detected": 2846
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.9064,
+        "recall": 0.6037,
+        "f1": 0.7247,
+        "detected": 2296
+      },
+      {
+        "onKw": 3,
+        "precision": 0.9284,
+        "recall": 0.4948,
+        "f1": 0.6456,
+        "detected": 1843
+      },
+      {
+        "onKw": 4,
+        "precision": 0.9519,
+        "recall": 0.2818,
+        "f1": 0.4348,
+        "detected": 811
+      }
+    ],
+    "all_large_loads_edge_1min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.6799,
+        "recall": 0.9994,
+        "f1": 0.8093,
+        "detected": 2165
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.7152,
+        "recall": 0.9994,
+        "f1": 0.8337,
+        "detected": 2254
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.7328,
+        "recall": 0.9989,
+        "f1": 0.8454,
+        "detected": 2320
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.7486,
+        "recall": 0.9989,
+        "f1": 0.8558,
+        "detected": 2363
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.7717,
+        "recall": 0.992,
+        "f1": 0.8681,
+        "detected": 2392
+      },
+      {
+        "onKw": 1,
+        "precision": 0.7879,
+        "recall": 0.9645,
+        "f1": 0.8673,
+        "detected": 2447
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.8002,
+        "recall": 0.7113,
+        "f1": 0.7531,
+        "detected": 2302
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.8093,
+        "recall": 0.6684,
+        "f1": 0.7321,
+        "detected": 2171
+      },
+      {
+        "onKw": 2,
+        "precision": 0.8395,
+        "recall": 0.5659,
+        "f1": 0.676,
+        "detected": 1738
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.7448,
+        "recall": 0.2136,
+        "f1": 0.332,
+        "detected": 576
+      },
+      {
+        "onKw": 3,
+        "precision": 0.7252,
+        "recall": 0.1174,
+        "f1": 0.2021,
+        "detected": 302
+      },
+      {
+        "onKw": 4,
+        "precision": 0.6542,
+        "recall": 0.0412,
+        "f1": 0.0776,
+        "detected": 107
+      }
+    ],
+    "all_large_loads_fixed_1min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.1953,
+        "recall": 1,
+        "f1": 0.3268,
+        "detected": 5115
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.3398,
+        "recall": 1,
+        "f1": 0.5072,
+        "detected": 3349
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.529,
+        "recall": 1,
+        "f1": 0.6919,
+        "detected": 2331
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.6133,
+        "recall": 1,
+        "f1": 0.7603,
+        "detected": 2131
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.6441,
+        "recall": 1,
+        "f1": 0.7835,
+        "detected": 2144
+      },
+      {
+        "onKw": 1,
+        "precision": 0.6758,
+        "recall": 1,
+        "f1": 0.8065,
+        "detected": 2153
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.7458,
+        "recall": 0.9948,
+        "f1": 0.8525,
+        "detected": 2695
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.7846,
+        "recall": 0.8648,
+        "f1": 0.8228,
+        "detected": 3152
+      },
+      {
+        "onKw": 2,
+        "precision": 0.8175,
+        "recall": 0.7749,
+        "f1": 0.7956,
+        "detected": 2975
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.8666,
+        "recall": 0.7085,
+        "f1": 0.7796,
+        "detected": 2714
+      },
+      {
+        "onKw": 3,
+        "precision": 0.9121,
+        "recall": 0.5773,
+        "f1": 0.7071,
+        "detected": 2241
+      },
+      {
+        "onKw": 4,
+        "precision": 0.9438,
+        "recall": 0.3597,
+        "f1": 0.5209,
+        "detected": 1263
+      }
+    ],
+    "all_large_loads_excess_15min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.7894,
+        "recall": 0.9989,
+        "f1": 0.8819,
+        "detected": 1857
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.8229,
+        "recall": 0.9983,
+        "f1": 0.9022,
+        "detected": 1892
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.8403,
+        "recall": 0.9977,
+        "f1": 0.9122,
+        "detected": 1947
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.8531,
+        "recall": 0.9931,
+        "f1": 0.9178,
+        "detected": 1961
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.8775,
+        "recall": 0.9822,
+        "f1": 0.9269,
+        "detected": 2040
+      },
+      {
+        "onKw": 1,
+        "precision": 0.9116,
+        "recall": 0.9444,
+        "f1": 0.9277,
+        "detected": 2149
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.9227,
+        "recall": 0.7497,
+        "f1": 0.8273,
+        "detected": 1760
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.9444,
+        "recall": 0.6735,
+        "f1": 0.7863,
+        "detected": 1637
+      },
+      {
+        "onKw": 2,
+        "precision": 0.9679,
+        "recall": 0.5115,
+        "f1": 0.6693,
+        "detected": 1310
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.987,
+        "recall": 0.382,
+        "f1": 0.5508,
+        "detected": 923
+      },
+      {
+        "onKw": 3,
+        "precision": 0.995,
+        "recall": 0.2572,
+        "f1": 0.4087,
+        "detected": 603
+      },
+      {
+        "onKw": 4,
+        "precision": 1,
+        "recall": 0.0945,
+        "f1": 0.1727,
+        "detected": 208
+      }
+    ],
+    "all_large_loads_edge_15min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.8359,
+        "recall": 0.9748,
+        "f1": 0.9,
+        "detected": 1676
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.8567,
+        "recall": 0.9679,
+        "f1": 0.9089,
+        "detected": 1668
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.8768,
+        "recall": 0.9576,
+        "f1": 0.9154,
+        "detected": 1648
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.8866,
+        "recall": 0.949,
+        "f1": 0.9168,
+        "detected": 1632
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.9098,
+        "recall": 0.9049,
+        "f1": 0.9074,
+        "detected": 1552
+      },
+      {
+        "onKw": 1,
+        "precision": 0.9345,
+        "recall": 0.7938,
+        "f1": 0.8584,
+        "detected": 1390
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.9471,
+        "recall": 0.5842,
+        "f1": 0.7226,
+        "detected": 1059
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.9681,
+        "recall": 0.4834,
+        "f1": 0.6448,
+        "detected": 879
+      },
+      {
+        "onKw": 2,
+        "precision": 0.9909,
+        "recall": 0.311,
+        "f1": 0.4734,
+        "detected": 550
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.9969,
+        "recall": 0.1947,
+        "f1": 0.3258,
+        "detected": 323
+      },
+      {
+        "onKw": 3,
+        "precision": 1,
+        "recall": 0.0968,
+        "f1": 0.1765,
+        "detected": 164
+      },
+      {
+        "onKw": 4,
+        "precision": 1,
+        "recall": 0.0189,
+        "f1": 0.0371,
+        "detected": 32
+      }
+    ],
+    "all_large_loads_fixed_15min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.2812,
+        "recall": 1,
+        "f1": 0.439,
+        "detected": 2987
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.6055,
+        "recall": 1,
+        "f1": 0.7542,
+        "detected": 1650
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.7302,
+        "recall": 1,
+        "f1": 0.8441,
+        "detected": 1490
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.7951,
+        "recall": 1,
+        "f1": 0.8859,
+        "detected": 1440
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.8092,
+        "recall": 0.9989,
+        "f1": 0.8941,
+        "detected": 1515
+      },
+      {
+        "onKw": 1,
+        "precision": 0.8475,
+        "recall": 0.996,
+        "f1": 0.9158,
+        "detected": 1528
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.881,
+        "recall": 0.9628,
+        "f1": 0.9201,
+        "detected": 1681
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.9046,
+        "recall": 0.7973,
+        "f1": 0.8475,
+        "detected": 1709
+      },
+      {
+        "onKw": 2,
+        "precision": 0.9347,
+        "recall": 0.6449,
+        "f1": 0.7632,
+        "detected": 1561
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.9527,
+        "recall": 0.5126,
+        "f1": 0.6665,
+        "detected": 1352
+      },
+      {
+        "onKw": 3,
+        "precision": 0.9736,
+        "recall": 0.3889,
+        "f1": 0.5558,
+        "detected": 1023
+      },
+      {
+        "onKw": 4,
+        "precision": 0.9953,
+        "recall": 0.1753,
+        "f1": 0.298,
+        "detected": 428
+      }
+    ],
+    "all_large_loads_excess_60min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.9624,
+        "recall": 0.9404,
+        "f1": 0.9513,
+        "detected": 1143
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.9686,
+        "recall": 0.9015,
+        "f1": 0.9338,
+        "detected": 1146
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.9717,
+        "recall": 0.8471,
+        "f1": 0.9051,
+        "detected": 1131
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.9732,
+        "recall": 0.7795,
+        "f1": 0.8656,
+        "detected": 1082
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.9798,
+        "recall": 0.6712,
+        "f1": 0.7967,
+        "detected": 939
+      },
+      {
+        "onKw": 1,
+        "precision": 0.9844,
+        "recall": 0.5722,
+        "f1": 0.7237,
+        "detected": 834
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.9898,
+        "recall": 0.4656,
+        "f1": 0.6333,
+        "detected": 688
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.993,
+        "recall": 0.3763,
+        "f1": 0.5458,
+        "detected": 568
+      },
+      {
+        "onKw": 2,
+        "precision": 1,
+        "recall": 0.2239,
+        "f1": 0.3659,
+        "detected": 338
+      },
+      {
+        "onKw": 2.5,
+        "precision": 1,
+        "recall": 0.1088,
+        "f1": 0.1963,
+        "detected": 174
+      },
+      {
+        "onKw": 3,
+        "precision": 1,
+        "recall": 0.055,
+        "f1": 0.1042,
+        "detected": 86
+      },
+      {
+        "onKw": 4,
+        "precision": 1,
+        "recall": 0.0086,
+        "f1": 0.017,
+        "detected": 15
+      }
+    ],
+    "all_large_loads_edge_60min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.9765,
+        "recall": 0.9296,
+        "f1": 0.9525,
+        "detected": 895
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.977,
+        "recall": 0.894,
+        "f1": 0.9337,
+        "detected": 870
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.9794,
+        "recall": 0.8442,
+        "f1": 0.9068,
+        "detected": 825
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.9817,
+        "recall": 0.7869,
+        "f1": 0.8736,
+        "detected": 767
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.987,
+        "recall": 0.6953,
+        "f1": 0.8159,
+        "detected": 694
+      },
+      {
+        "onKw": 1,
+        "precision": 0.9935,
+        "recall": 0.5945,
+        "f1": 0.7439,
+        "detected": 619
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.9962,
+        "recall": 0.4702,
+        "f1": 0.6389,
+        "detected": 527
+      },
+      {
+        "onKw": 1.5,
+        "precision": 1,
+        "recall": 0.3734,
+        "f1": 0.5438,
+        "detected": 419
+      },
+      {
+        "onKw": 2,
+        "precision": 1,
+        "recall": 0.2033,
+        "f1": 0.3379,
+        "detected": 242
+      },
+      {
+        "onKw": 2.5,
+        "precision": 1,
+        "recall": 0.0985,
+        "f1": 0.1794,
+        "detected": 117
+      },
+      {
+        "onKw": 3,
+        "precision": 1,
+        "recall": 0.0349,
+        "f1": 0.0675,
+        "detected": 43
+      },
+      {
+        "onKw": 4,
+        "precision": 1,
+        "recall": 0.0017,
+        "f1": 0.0034,
+        "detected": 3
+      }
+    ],
+    "all_large_loads_fixed_60min": [
+      {
+        "onKw": 0.3,
+        "precision": 0.7425,
+        "recall": 1,
+        "f1": 0.8522,
+        "detected": 796
+      },
+      {
+        "onKw": 0.4,
+        "precision": 0.9503,
+        "recall": 1,
+        "f1": 0.9745,
+        "detected": 784
+      },
+      {
+        "onKw": 0.5,
+        "precision": 0.9554,
+        "recall": 0.9983,
+        "f1": 0.9764,
+        "detected": 852
+      },
+      {
+        "onKw": 0.6,
+        "precision": 0.9647,
+        "recall": 0.9903,
+        "f1": 0.9773,
+        "detected": 878
+      },
+      {
+        "onKw": 0.8,
+        "precision": 0.9765,
+        "recall": 0.9187,
+        "f1": 0.9467,
+        "detected": 852
+      },
+      {
+        "onKw": 1,
+        "precision": 0.9831,
+        "recall": 0.8179,
+        "f1": 0.8929,
+        "detected": 771
+      },
+      {
+        "onKw": 1.25,
+        "precision": 0.9852,
+        "recall": 0.7279,
+        "f1": 0.8372,
+        "detected": 741
+      },
+      {
+        "onKw": 1.5,
+        "precision": 0.9801,
+        "recall": 0.6334,
+        "f1": 0.7695,
+        "detected": 755
+      },
+      {
+        "onKw": 2,
+        "precision": 0.9918,
+        "recall": 0.4548,
+        "f1": 0.6236,
+        "detected": 611
+      },
+      {
+        "onKw": 2.5,
+        "precision": 0.9832,
+        "recall": 0.3116,
+        "f1": 0.4732,
+        "detected": 476
+      },
+      {
+        "onKw": 3,
+        "precision": 1,
+        "recall": 0.1907,
+        "f1": 0.3203,
+        "detected": 306
+      },
+      {
+        "onKw": 4,
+        "precision": 1,
+        "recall": 0.0584,
+        "f1": 0.1104,
+        "detected": 101
+      }
+    ]
+  },
+  "best": {
+    "discrete_appliances": {
+      "excess": {
+        "1": {
+          "minDurMin": 3,
+          "gapMin": 3,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "excess",
+          "onKw": 2.5
+        },
+        "15": {
+          "minDurMin": 15,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "excess",
+          "onKw": 1.5
+        },
+        "60": {
+          "minDurMin": 60,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "excess",
+          "onKw": 0.8
+        }
+      },
+      "edge": {
+        "1": {
+          "minDurMin": 3,
+          "gapMin": 3,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "edge",
+          "onKw": 1.5
+        },
+        "15": {
+          "minDurMin": 15,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "edge",
+          "onKw": 1.25
+        },
+        "60": {
+          "minDurMin": 60,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "edge",
+          "onKw": 0.8
+        }
+      },
+      "fixed": {
+        "1": {
+          "minDurMin": 3,
+          "gapMin": 3,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "fixed",
+          "onKw": 3
+        },
+        "15": {
+          "minDurMin": 15,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "fixed",
+          "onKw": 2
+        },
+        "60": {
+          "minDurMin": 60,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "fixed",
+          "onKw": 1.25
+        }
+      }
+    },
+    "all_large_loads": {
+      "excess": {
+        "1": {
+          "minDurMin": 3,
+          "gapMin": 3,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "excess",
+          "onKw": 1
+        },
+        "15": {
+          "minDurMin": 15,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "excess",
+          "onKw": 1
+        },
+        "60": {
+          "minDurMin": 60,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "excess",
+          "onKw": 0.3
+        }
+      },
+      "edge": {
+        "1": {
+          "minDurMin": 3,
+          "gapMin": 3,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "edge",
+          "onKw": 0.8
+        },
+        "15": {
+          "minDurMin": 15,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "edge",
+          "onKw": 0.6
+        },
+        "60": {
+          "minDurMin": 60,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "edge",
+          "onKw": 0.3
+        }
+      },
+      "fixed": {
+        "1": {
+          "minDurMin": 3,
+          "gapMin": 3,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "fixed",
+          "onKw": 1.25
+        },
+        "15": {
+          "minDurMin": 15,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "fixed",
+          "onKw": 1.25
+        },
+        "60": {
+          "minDurMin": 60,
+          "gapMin": 0,
+          "blockHours": 6,
+          "basePct": 0.1,
+          "preSlots": 3,
+          "frac": 0.5,
+          "mode": "fixed",
+          "onKw": 0.6
+        }
+      }
+    }
+  }
+}
