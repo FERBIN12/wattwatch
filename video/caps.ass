@@ -1,0 +1,24 @@
+[Script Info]
+PlayResX: 1440
+PlayResY: 900
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Alignment, MarginL, MarginR, MarginV, BorderStyle, Outline, Shadow
+Style: C,DejaVu Sans,25,&H00FFFFFF,&H00000000,&H00000000,0,2,30,30,12,1,0,0
+
+[Events]
+Format: Layer, Start, End, Style, Text
+Dialogue: 0,0:00:00.78,0:00:07.36,C,WattWatch, the live site on GitHub Pages. It reads a smart-meter CSV and turns it into an energy-saving action list. Nothing is uploaded.
+Dialogue: 0,0:00:07.36,0:00:13.49,C,Click "Use the bundled sample": 8 winter weeks of one real house (UCI dataset, France) at 15-minute intervals, like a utility download.
+Dialogue: 0,0:00:13.49,0:00:22.59,C,Results. Top row: yearly use, always-on baseload, peak-hour share, all scaled from the 56 days in the file.
+Dialogue: 0,0:00:22.59,0:00:32.68,C,Actions ranked by what was measured: each card gives kWh, dollars and kg CO2 per year, using the price and grid factor typed above.
+Dialogue: 0,0:00:32.68,0:00:44.81,C,Change an input and everything recomputes. Standby cut to test: 150 W instead of the default (25% of baseload).
+Dialogue: 0,0:00:44.81,0:00:53.89,C,Heatmap of average power by hour and weekday: the dark night band is the always-on load; evening peaks are cooking and laundry.
+Dialogue: 0,0:00:53.89,0:01:02.98,C,Large appliance runs detected from the total meter signal only, with start time, length, peak kW and energy.
+Dialogue: 0,0:01:02.98,0:01:16.57,C,Now a coarser file: the same house resampled to 60-minute readings, loaded with "Choose a CSV file".
+Dialogue: 0,0:01:16.57,0:01:24.58,C,"How this was computed" spells out every formula, so a result can be checked by hand.
+Dialogue: 0,0:01:24.58,0:01:33.72,C,The repo README documents a real evaluation, with ground truth from the house's sub-meters.
+Dialogue: 0,0:01:33.72,0:01:46.81,C,Held-out year 2009, run once: at 1-minute data the detector scores F1 0.82 vs 0.70 for a fixed threshold. At 15 and 60 minutes it only ties or loses. We say so.
+Dialogue: 0,0:01:46.81,0:01:56.82,C,Limitations are listed too: placeholder prices, a winter sample scaled to a year, and a US grid factor that you should replace with your own.
+Dialogue: 0,0:01:56.82,0:02:03.83,C,AI disclosure: built with Claude Code (AI coding agent), directed by Ferbin Richard. UCI dataset credited (CC BY 4.0).

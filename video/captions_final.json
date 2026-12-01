@@ -1,0 +1,67 @@
+[
+ [
+  0.7837064299965277,
+  7.361721680965275,
+  "WattWatch, the live site on GitHub Pages. It reads a smart-meter CSV and turns it into an energy-saving action list. Nothing is uploaded."
+ ],
+ [
+  7.361722841043957,
+  13.485300877015106,
+  "Click \"Use the bundled sample\": 8 winter weeks of one real house (UCI dataset, France) at 15-minute intervals, like a utility download."
+ ],
+ [
+  13.485301356064156,
+  22.58526735403575,
+  "Results. Top row: yearly use, always-on baseload, peak-hour share, all scaled from the 56 days in the file."
+ ],
+ [
+  22.58526773401536,
+  32.677407732000574,
+  "Actions ranked by what was measured: each card gives kWh, dollars and kg CO2 per year, using the price and grid factor typed above."
+ ],
+ [
+  32.677408192073926,
+  44.814082955010235,
+  "Change an input and everything recomputes. Standby cut to test: 150 W instead of the default (25% of baseload)."
+ ],
+ [
+  44.814083336037584,
+  53.89220043702517,
+  "Heatmap of average power by hour and weekday: the dark night band is the always-on load; evening peaks are cooking and laundry."
+ ],
+ [
+  53.89220126403961,
+  62.975186796044,
+  "Large appliance runs detected from the total meter signal only, with start time, length, peak kW and energy."
+ ],
+ [
+  62.97518755297642,
+  76.56635671900585,
+  "Now a coarser file: the same house resampled to 60-minute readings, loaded with \"Choose a CSV file\"."
+ ],
+ [
+  76.56635728804395,
+  84.58498834702186,
+  "\"How this was computed\" spells out every formula, so a result can be checked by hand."
+ ],
+ [
+  84.58498871303163,
+  93.71757012803573,
+  "The repo README documents a real evaluation, with ground truth from the house's sub-meters."
+ ],
+ [
+  93.7175712500466,
+  106.80617195903324,
+  "Held-out year 2009, run once: at 1-minute data the detector scores F1 0.82 vs 0.70 for a fixed threshold. At 15 and 60 minutes it only ties or loses. We say so."
+ ],
+ [
+  106.80617269698996,
+  116.81681784405373,
+  "Limitations are listed too: placeholder prices, a winter sample scaled to a year, and a US grid factor that you should replace with your own."
+ ],
+ [
+  116.81681904301513,
+  123.82893170102034,
+  "AI disclosure: built with Claude Code (AI coding agent), directed by Ferbin Richard. UCI dataset credited (CC BY 4.0)."
+ ]
+]

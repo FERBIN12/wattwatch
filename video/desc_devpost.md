@@ -8,6 +8,17 @@ WattWatch reads a smart-meter CSV (kWh or kW, 60 minutes or finer, or the UCI ho
 
 On the bundled sample house (8 winter weeks, France): baseload 285 W, 22% of its use; a 70 W cut is 613 kWh a year (229 kg CO2 at the US-average factor 0.373, which is not the right factor for France, shown only as an illustration).
 
+## Intended users
+Renters and homeowners who can download a CSV from their utility portal or Green Button, and student housing groups comparing houses. No account, no hardware, and the data stays on the device.
+
+## Expected environmental benefit
+The always-on load is the easiest saving: it runs every hour of the year. On the one sample house, cutting 70 W of standby is 613 kWh a year, which is 229 kg CO2 at the US-average grid factor (eGRID2022, 0.373 kg/kWh). That is one house, not a promise; each user sees their own number. Shifting peak-hour runs mainly helps the grid at its busiest time; WattWatch shows no CO2 saving for it unless the user enters separate peak and off-peak emission factors, because one annual-average factor makes the two equal.
+
+## Links
+- Live app: https://ferbin12.github.io/wattwatch/
+- Source code (MIT): https://github.com/FERBIN12/wattwatch
+- Demo video: https://youtu.be/kEFlFydqvFs
+
 ## How we built it
 Plain HTML, CSS and JavaScript with hand-written SVG charts and no libraries. One analysis module is shared by the browser and a Node evaluation script, so the evaluated code is the shipped code. We tested it with 36 unit tests (parsers, DST and irregular timestamps, unit handling, baseload, event detection, scenario math) and evaluated the event detector against sub-meter ground truth from the UCI dataset (Hebrail & Berard, CC BY 4.0): tuned on 2007, evaluated once on 2009.
 

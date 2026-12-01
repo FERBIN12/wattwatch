@@ -1,0 +1,9 @@
+WattWatch: turn a home's smart-meter CSV into a measured energy-saving action list, fully in the browser (nothing is uploaded). It finds the always-on baseload, peak-hour habits and large appliance runs, and gives kWh, dollars and kg CO2 per year for each action.
+
+Demo of the live site (captions only, no voice). Measured in the README with sub-meter ground truth (UCI household dataset): held-out 2009, 1-minute data, appliance-run F1 0.82 vs 0.70 for a tuned fixed threshold; at 15 and 60 minute data it only ties or loses, and the README says so.
+
+Live: https://ferbin12.github.io/wattwatch/
+Code: https://github.com/FERBIN12/wattwatch (MIT)
+Data: UCI Individual household electric power consumption (Hebrail & Berard, CC BY 4.0).
+
+Built with Claude Code (AI coding agent), directed by Ferbin Richard. Green Shift Hacks, Dec 2026.
